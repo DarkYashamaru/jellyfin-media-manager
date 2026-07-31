@@ -1,0 +1,35 @@
+.placeholder-page {
+  padding: 28px;
+  border: 1px solid var(--surface-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 34%),
+    var(--surface-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.eyebrow,
+h1,
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--accent-electric);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: var(--text-light);
+}
+
+p:last-child {
+  margin-top: 16px;
+  max-width: 60ch;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
