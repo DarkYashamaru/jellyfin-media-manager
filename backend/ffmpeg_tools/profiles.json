@@ -1,0 +1,40 @@
+{
+  "profiles": [
+    {
+      "name": "anime_bluray_1080p_h264",
+      "description": "Profile for 1080p anime Blu-ray style releases that should be reduced to 720p AV1 while keeping compressed audio and subtitle streams.",
+      "match_rules": {
+        "containers": ["matroska,webm", "mov,mp4,m4a,3gp,3g2,mj2"],
+        "video_codecs": ["h264", "hevc"],
+        "min_video_height": 900,
+        "max_video_height": 1200,
+        "path_terms": ["anime", "bluray"]
+      },
+      "video_codecs": ["av1_qsv", "av1_vaapi", "libsvtav1", "librav1e", "libaom-av1"],
+      "video_preset": "6",
+      "video_crf": 26,
+      "scale_height": 720,
+      "audio_codec": "libopus",
+      "audio_bitrate": "128k",
+      "copy_subtitles": true
+    },
+    {
+      "name": "anime_webdl_1080p_h264",
+      "description": "Profile for 1080p anime WEB-DL style releases that can be reduced to 720p AV1 while preserving subtitle streams.",
+      "match_rules": {
+        "containers": ["matroska,webm", "mov,mp4,m4a,3gp,3g2,mj2"],
+        "video_codecs": ["h264", "hevc"],
+        "min_video_height": 900,
+        "max_video_height": 1200,
+        "path_terms": ["anime"]
+      },
+      "video_codecs": ["av1_qsv", "av1_vaapi", "libsvtav1", "librav1e", "libaom-av1"],
+      "video_preset": "6",
+      "video_crf": 28,
+      "scale_height": 720,
+      "audio_codec": "libopus",
+      "audio_bitrate": "128k",
+      "copy_subtitles": true
+    }
+  ]
+}

@@ -18,6 +18,9 @@ class AppConfig:
     playback_reporting_db_path: Path
     jellyfin_db_path: Path
     jellyfin_root_path: Path
+    ffmpeg_path: Path
+    api_host: str
+    api_port: int
 
 
 def load_app_config() -> AppConfig:
@@ -37,4 +40,9 @@ def load_app_config() -> AppConfig:
         jellyfin_root_path=Path(
             os.getenv("JELLYFIN_ROOT_PATH", "/var/lib/jellyfin/root/default")
         ),
+        ffmpeg_path=Path(
+            os.getenv("FFMPEG_PATH", "/usr/lib/jellyfin-ffmpeg/ffmpeg")
+        ),
+        api_host=os.getenv("API_HOST", "127.0.0.1"),
+        api_port=int(os.getenv("API_PORT", "6601")),
     )

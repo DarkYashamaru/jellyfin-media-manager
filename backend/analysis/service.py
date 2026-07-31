@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
+
 from database.manager import DatabaseManager
 from filesystem import FileSystemService
 from jellyfin import JellyfinLibraryKind, JellyfinLibraryService
@@ -59,6 +61,24 @@ class MediaAnalysisService:
                 )
 
         return results
+
+    def get_top_unplayed_titles_by_library(
+        self,
+        limit: int = 10,
+    ) -> dict[str, list[UnplayedTitle]]:
+        grouped_titles: dict[str, list[UnplayedTitle]] = defaultdict(list)
+
+        for title in self.get_unplayed_titles():
+            grouped_titles[title.library_name].append(title)
+
+        return {
+            library_name: sorted(
+                titles,
+                key=lambda title: title.size_bytes,
+                reverse=True,
+            )[:limit]
+            for library_name, titles in sorted(grouped_titles.items())
+        }
 
     def _collect_played_title_ids(
         self,
