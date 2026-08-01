@@ -1,0 +1,189 @@
+.reencode-inspection-page {
+  display: grid;
+  gap: 24px;
+}
+
+.reencode-inspection-hero,
+.reencode-inspection-panel,
+.reencode-inspection-form-panel {
+  padding: 28px;
+  border: 1px solid var(--surface-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 34%),
+    var(--surface-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.reencode-inspection-back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-electric);
+  text-decoration: none;
+}
+
+.reencode-inspection-back:hover {
+  color: var(--text-light);
+}
+
+.reencode-inspection-eyebrow,
+.reencode-inspection-section-label,
+.reencode-inspection-file-kind,
+.reencode-inspection-status {
+  margin: 0;
+  color: var(--accent-electric);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+}
+
+.reencode-inspection-title,
+.reencode-inspection-copy,
+.reencode-inspection-summary,
+.reencode-inspection-section-title,
+.reencode-inspection-empty-state,
+.reencode-inspection-file-title,
+.reencode-inspection-file-meta,
+.reencode-inspection-form-note,
+.reencode-inspection-input-label,
+.reencode-inspection-submit-message {
+  margin: 0;
+}
+
+.reencode-inspection-title {
+  margin-top: 14px;
+  color: var(--text-light);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.reencode-inspection-copy,
+.reencode-inspection-summary,
+.reencode-inspection-empty-state,
+.reencode-inspection-file-meta,
+.reencode-inspection-form-note,
+.reencode-inspection-submit-message {
+  margin-top: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.reencode-inspection-summary.ready {
+  color: var(--success-text);
+}
+
+.reencode-inspection-summary.needs-profiles,
+.reencode-inspection-empty-state.error,
+.reencode-inspection-submit-message.error {
+  color: var(--error-text);
+}
+
+.reencode-inspection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.reencode-inspection-action,
+.reencode-inspection-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1px solid var(--accent-electric-border);
+  border-radius: 14px;
+  background: var(--accent-electric-dim);
+  color: var(--text-light);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.reencode-inspection-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reencode-inspection-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.reencode-inspection-file {
+  padding: 18px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.04), rgba(17, 24, 39, 0));
+}
+
+.reencode-inspection-file-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.reencode-inspection-file-title {
+  margin-top: 10px;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.reencode-inspection-file-profile {
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.reencode-inspection-file-profile.missing {
+  color: var(--error-text);
+}
+
+.reencode-inspection-file-path {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
+.reencode-inspection-form-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.reencode-inspection-form-row {
+  display: grid;
+  gap: 8px;
+}
+
+.reencode-inspection-input-label {
+  color: var(--text-light);
+  font-size: 0.92rem;
+}
+
+.reencode-inspection-input,
+.reencode-inspection-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 12px;
+  background: rgba(9, 13, 22, 0.7);
+  color: var(--text-main);
+}
+
+.reencode-inspection-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.reencode-inspection-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .reencode-inspection-file-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

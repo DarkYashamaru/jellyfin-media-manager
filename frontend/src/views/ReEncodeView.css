@@ -1,4 +1,10 @@
-.placeholder-page {
+.reencode-library-page {
+  display: grid;
+  gap: 24px;
+}
+
+.reencode-library-hero,
+.reencode-library-panel {
   padding: 28px;
   border: 1px solid var(--surface-border);
   border-radius: 26px;
@@ -8,28 +14,94 @@
   box-shadow: var(--shadow-lg);
 }
 
-.eyebrow,
-h1,
-p {
+.reencode-library-eyebrow,
+.reencode-library-section-label,
+.reencode-library-kind {
   margin: 0;
-}
-
-.eyebrow {
   color: var(--accent-electric);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.78rem;
 }
 
-h1 {
+.reencode-library-title,
+.reencode-library-copy,
+.reencode-library-section-title,
+.reencode-library-empty-state,
+.reencode-library-name,
+.reencode-library-meta {
+  margin: 0;
+}
+
+.reencode-library-title {
   margin-top: 12px;
   font-size: clamp(2rem, 4vw, 3.4rem);
   color: var(--text-light);
 }
 
-p:last-child {
+.reencode-library-copy {
   margin-top: 16px;
   max-width: 60ch;
   color: var(--text-muted);
   line-height: 1.6;
+}
+
+.reencode-library-section-header {
+  margin-bottom: 20px;
+}
+
+.reencode-library-section-label {
+  margin-bottom: 10px;
+}
+
+.reencode-library-section-title {
+  color: var(--text-light);
+  font-size: 1.5rem;
+}
+
+.reencode-library-empty-state {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.reencode-library-empty-state.error {
+  color: var(--error-text);
+}
+
+.reencode-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.reencode-library-button {
+  padding: 18px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.04), rgba(17, 24, 39, 0));
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.reencode-library-button:hover {
+  border-color: var(--accent-electric-border);
+  background: var(--accent-electric-dim);
+  transform: translateY(-2px);
+}
+
+.reencode-library-name {
+  margin-top: 10px;
+  color: var(--text-light);
+  font-size: 1.15rem;
+}
+
+.reencode-library-meta {
+  margin-top: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
 }

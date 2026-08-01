@@ -19,6 +19,8 @@ class AppConfig:
     jellyfin_db_path: Path
     jellyfin_root_path: Path
     ffmpeg_path: Path
+    qsv_device_path: Path
+    reencode_jobs_db_path: Path
     api_host: str
     api_port: int
 
@@ -42,6 +44,15 @@ def load_app_config() -> AppConfig:
         ),
         ffmpeg_path=Path(
             os.getenv("FFMPEG_PATH", "/usr/lib/jellyfin-ffmpeg/ffmpeg")
+        ),
+        qsv_device_path=Path(
+            os.getenv("QSV_DEVICE_PATH", "/dev/dri/renderD128")
+        ),
+        reencode_jobs_db_path=Path(
+            os.getenv(
+                "REENCODE_JOBS_DB_PATH",
+                str(Path(__file__).resolve().parents[1] / "reencode_jobs.db"),
+            )
         ),
         api_host=os.getenv("API_HOST", "127.0.0.1"),
         api_port=int(os.getenv("API_PORT", "6601")),

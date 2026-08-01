@@ -7,6 +7,7 @@ const navigationItems = [
   { name: 'Home', to: '/' },
   { name: 'Analysis', to: '/analysis' },
   { name: 'Re-Encode', to: '/re-encode' },
+  { name: 'Encode Status', to: '/re-encode/status' },
 ]
 </script>
 

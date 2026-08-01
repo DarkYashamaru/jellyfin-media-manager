@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import imageio_ffmpeg
+from utils import logger
 
 from .models import MediaProbeResult, MediaStream
 
@@ -32,6 +33,7 @@ class FFmpegProbeService:
 
     def probe(self, input_path: Path | str) -> MediaProbeResult:
         resolved_input = Path(input_path)
+        logger.info("Probing media input=%s ffmpeg=%s", resolved_input, self.ffmpeg_executable)
         process = subprocess.run(
             [self.ffmpeg_executable, "-hide_banner", "-i", str(resolved_input)],
             capture_output=True,
@@ -40,6 +42,12 @@ class FFmpegProbeService:
         )
         stderr = process.stderr
         if "Error opening input" in stderr or "Permission denied" in stderr:
+            logger.error(
+                "Probe failed input=%s return_code=%s stderr=%s",
+                resolved_input,
+                process.returncode,
+                stderr.strip(),
+            )
             raise RuntimeError(stderr.strip())
 
         container = self._parse_container(stderr)
@@ -56,6 +64,7 @@ class FFmpegProbeService:
         )
 
     def list_encoders(self) -> set[str]:
+        logger.info("Listing ffmpeg encoders ffmpeg=%s", self.ffmpeg_executable)
         process = subprocess.run(
             [self.ffmpeg_executable, "-hide_banner", "-encoders"],
             capture_output=True,
@@ -74,6 +83,7 @@ class FFmpegProbeService:
             if "V" not in flags and "A" not in flags and "S" not in flags:
                 continue
             encoders.add(name)
+        logger.info("Discovered %s ffmpeg encoders", len(encoders))
         return encoders
 
     def _parse_container(self, output: str) -> str | None:

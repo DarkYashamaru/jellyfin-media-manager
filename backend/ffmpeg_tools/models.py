@@ -35,7 +35,11 @@ class MediaProbeResult:
 
     @property
     def video_streams(self) -> list[MediaStream]:
-        return [stream for stream in self.streams if stream.stream_type == "video"]
+        return [
+            stream
+            for stream in self.streams
+            if stream.stream_type == "video" and not stream.is_attached_picture
+        ]
 
     @property
     def audio_streams(self) -> list[MediaStream]:

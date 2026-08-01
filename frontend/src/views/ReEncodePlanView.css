@@ -1,0 +1,148 @@
+.reencode-plan-page {
+  display: grid;
+  gap: 24px;
+}
+
+.reencode-plan-hero,
+.reencode-plan-panel,
+.reencode-plan-results-panel {
+  padding: 28px;
+  border: 1px solid var(--surface-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 34%),
+    var(--surface-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.reencode-plan-back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-electric);
+  text-decoration: none;
+}
+
+.reencode-plan-back:hover {
+  color: var(--text-light);
+}
+
+.reencode-plan-eyebrow,
+.reencode-plan-section-label,
+.reencode-plan-item-label {
+  margin: 0;
+  color: var(--accent-electric);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+}
+
+.reencode-plan-title,
+.reencode-plan-copy,
+.reencode-plan-summary,
+.reencode-plan-section-title,
+.reencode-plan-empty-state,
+.reencode-plan-input-label,
+.reencode-plan-item-title,
+.reencode-plan-item-meta,
+.reencode-plan-job-summary {
+  margin: 0;
+}
+
+.reencode-plan-title {
+  margin-top: 14px;
+  color: var(--text-light);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.reencode-plan-copy,
+.reencode-plan-summary,
+.reencode-plan-empty-state,
+.reencode-plan-item-meta,
+.reencode-plan-job-summary {
+  margin-top: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.reencode-plan-empty-state.error {
+  color: var(--error-text);
+}
+
+.reencode-plan-form-row {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.reencode-plan-input-label {
+  color: var(--text-light);
+  font-size: 0.92rem;
+}
+
+.reencode-plan-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 12px;
+  background: rgba(9, 13, 22, 0.7);
+  color: var(--text-main);
+}
+
+.reencode-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.reencode-plan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1px solid var(--accent-electric-border);
+  border-radius: 14px;
+  background: var(--accent-electric-dim);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.reencode-plan-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reencode-plan-list,
+.reencode-plan-job-list {
+  display: grid;
+  gap: 14px;
+}
+
+.reencode-plan-item,
+.reencode-plan-job-item {
+  padding: 18px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.04), rgba(17, 24, 39, 0));
+}
+
+.reencode-plan-item-title {
+  margin-top: 10px;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.reencode-plan-code {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
+.reencode-plan-job-return.ok {
+  color: var(--success-text);
+}
+
+.reencode-plan-job-return.error {
+  color: var(--error-text);
+}

@@ -1,4 +1,10 @@
-.placeholder-page {
+.analysis-page {
+  display: grid;
+  gap: 24px;
+}
+
+.analysis-hero,
+.analysis-panel {
   padding: 28px;
   border: 1px solid var(--surface-border);
   border-radius: 26px;
@@ -8,28 +14,94 @@
   box-shadow: var(--shadow-lg);
 }
 
-.eyebrow,
-h1,
-p {
+.analysis-eyebrow,
+.analysis-section-label,
+.analysis-library-kind {
   margin: 0;
-}
-
-.eyebrow {
   color: var(--accent-electric);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.78rem;
 }
 
-h1 {
+.analysis-title,
+.analysis-section-title,
+.analysis-library-name,
+.analysis-hero-copy,
+.analysis-empty-state,
+.analysis-library-meta {
+  margin: 0;
+}
+
+.analysis-title {
   margin-top: 12px;
   font-size: clamp(2rem, 4vw, 3.4rem);
   color: var(--text-light);
 }
 
-p:last-child {
+.analysis-hero-copy {
   margin-top: 16px;
   max-width: 60ch;
   color: var(--text-muted);
   line-height: 1.6;
+}
+
+.analysis-section-header {
+  margin-bottom: 20px;
+}
+
+.analysis-section-label {
+  margin-bottom: 10px;
+}
+
+.analysis-section-title {
+  font-size: 1.5rem;
+  color: var(--text-light);
+}
+
+.analysis-empty-state {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.analysis-empty-state.error {
+  color: var(--error-text);
+}
+
+.analysis-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.analysis-library-button {
+  padding: 18px;
+  border: 1px solid var(--surface-border-light);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.04), rgba(17, 24, 39, 0));
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.analysis-library-button:hover {
+  border-color: var(--accent-electric-border);
+  background: var(--accent-electric-dim);
+  transform: translateY(-2px);
+}
+
+.analysis-library-name {
+  margin-top: 10px;
+  font-size: 1.15rem;
+  color: var(--text-light);
+}
+
+.analysis-library-meta {
+  margin-top: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
 }

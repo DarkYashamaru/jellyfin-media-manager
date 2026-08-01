@@ -80,6 +80,53 @@ class MediaAnalysisService:
             for library_name, titles in sorted(grouped_titles.items())
         }
 
+    def get_unplayed_titles_for_library(
+        self,
+        library_name: str,
+    ) -> list[UnplayedTitle]:
+        library = self.library_service.get_library_by_name(library_name)
+        if library is None:
+            raise ValueError(f"Library not found: {library_name}")
+
+        if library.kind is JellyfinLibraryKind.OTHER:
+            return []
+
+        library_items = self.library_service.list_library_items_with_series_context(
+            library.name
+        )
+        library_titles = self.library_service.list_library_titles(library.name)
+        playback_item_map: dict[str, object] = {}
+
+        for item in library_items:
+            for lookup_key in self._get_playback_lookup_keys(item):
+                playback_item_map[lookup_key] = item
+
+        activity_by_item = self.playback_manager.get_item_activity(
+            list(playback_item_map.keys())
+        )
+        played_title_ids = self._collect_played_title_ids(
+            activity_by_item,
+            playback_item_map,
+        )
+
+        results = [
+            UnplayedTitle(
+                library_name=title.library_name,
+                library_kind=title.library_kind,
+                title_name=title.name,
+                title_path=title.path,
+                size_bytes=self.filesystem_service.get_path_size(title.path),
+            )
+            for title in library_titles
+            if title.item_id not in played_title_ids
+        ]
+
+        return sorted(
+            results,
+            key=lambda title: title.size_bytes,
+            reverse=True,
+        )
+
     def _collect_played_title_ids(
         self,
         activity_by_item: dict[str, object],
