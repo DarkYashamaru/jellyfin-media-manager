@@ -29,6 +29,9 @@ pip-wheel-metadata/
 .hypothesis/
 htmlcov/
 
+# Runtime logs
+/logs/
+
 # Type checker and static analysis
 .pyre/
 

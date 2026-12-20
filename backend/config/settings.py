@@ -23,6 +23,7 @@ class AppConfig:
     reencode_jobs_db_path: Path
     api_host: str
     api_port: int
+    frontend_dist_path: Path
 
 
 def load_app_config() -> AppConfig:
@@ -56,4 +57,10 @@ def load_app_config() -> AppConfig:
         ),
         api_host=os.getenv("API_HOST", "127.0.0.1"),
         api_port=int(os.getenv("API_PORT", "6601")),
+        frontend_dist_path=Path(
+            os.getenv(
+                "FRONTEND_DIST_PATH",
+                str(Path(__file__).resolve().parents[2] / "frontend" / "dist"),
+            )
+        ),
     )

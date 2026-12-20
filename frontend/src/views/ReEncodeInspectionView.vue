@@ -115,8 +115,9 @@ const loadInspection = async () => {
     }
 
     inspection.value = (await response.json()) as ReencodeInspection
-    if (!selectedProfileName.value && inspection.value.available_profiles.length > 0) {
-      selectedProfileName.value = inspection.value.available_profiles[0].name
+    const firstProfile = inspection.value.available_profiles[0]
+    if (!selectedProfileName.value && firstProfile !== undefined) {
+      selectedProfileName.value = firstProfile.name
     }
   } catch (error) {
     errorMessage.value =

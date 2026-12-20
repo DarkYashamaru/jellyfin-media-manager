@@ -4,6 +4,8 @@ from contextlib import suppress
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import uvicorn
 
@@ -28,6 +30,7 @@ from utils import logger
 
 PROFILES_PATH = Path(__file__).resolve().parent / "ffmpeg_tools" / "profiles.json"
 APP_CONFIG = load_app_config()
+FRONTEND_DIST_PATH = APP_CONFIG.frontend_dist_path.resolve()
 JOB_MANAGER = ReencodeJobManager(
     FFmpegExecutionService(
         FFmpegProbeService(str(APP_CONFIG.ffmpeg_path)).ffmpeg_executable
@@ -649,6 +652,36 @@ def create_app() -> FastAPI:
         if job is None:
             return None
         return _map_job(job)
+
+    if FRONTEND_DIST_PATH.exists():
+        assets_path = FRONTEND_DIST_PATH / "assets"
+        if assets_path.exists():
+            app.mount(
+                "/assets",
+                StaticFiles(directory=str(assets_path)),
+                name="frontend-assets",
+            )
+
+        favicon_path = FRONTEND_DIST_PATH / "favicon.ico"
+
+        @app.get("/", include_in_schema=False)
+        async def serve_frontend_index() -> FileResponse:
+            return FileResponse(FRONTEND_DIST_PATH / "index.html")
+
+        @app.get("/favicon.ico", include_in_schema=False)
+        async def serve_frontend_favicon() -> FileResponse:
+            return FileResponse(favicon_path)
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def serve_frontend_routes(full_path: str) -> FileResponse:
+            if full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="Not found")
+
+            candidate_path = (FRONTEND_DIST_PATH / full_path).resolve()
+            if candidate_path.is_file() and candidate_path.is_relative_to(FRONTEND_DIST_PATH):
+                return FileResponse(candidate_path)
+
+            return FileResponse(FRONTEND_DIST_PATH / "index.html")
 
     return app
 

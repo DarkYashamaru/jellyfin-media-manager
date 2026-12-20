@@ -11,11 +11,11 @@ export default defineConfig({
     vueDevTools(),
   ],
   server: {
-    host: '127.0.0.1',
-    port: 5173,
+    host: process.env.VITE_HOST ?? '0.0.0.0',
+    port: Number(process.env.VITE_PORT ?? '5173'),
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:6601',
+        target: process.env.VITE_API_TARGET ?? 'http://127.0.0.1:6601',
       },
     },
   },
